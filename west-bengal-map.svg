@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 360" role="img" aria-labelledby="title desc">
+<title id="title">Illustrative map of West Bengal with a pin in South 24 Parganas</title>
+<desc id="desc">A stylized outline of West Bengal. A highlighted pin indicates the approximate Canning area in South 24 Parganas. The pin is illustrative and not a live device location.</desc>
+<defs><linearGradient id="land" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e8f3e6"/><stop offset="1" stop-color="#cfe3cc"/></linearGradient><pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".7" fill="#dbe8d8"/></pattern><filter id="shadow" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#285b3a" flood-opacity=".22"/></filter></defs>
+<rect width="520" height="360" rx="18" fill="#f3f7f0"/><rect width="520" height="360" rx="18" fill="url(#dots)"/>
+<path d="M254 25 273 30 277 43 296 48 293 62 312 72 302 88 318 99 307 116 322 129 312 145 328 159 316 176 324 193 309 207 318 222 302 236 309 251 293 261 299 278 283 288 286 304 269 316 254 310 243 325 229 316 212 322 197 309 182 306 169 291 153 286 144 268 126 262 122 245 105 237 102 220 88 211 95 193 84 178 96 161 86 145 101 128 94 111 109 96 103 79 120 64 117 48 135 42 146 28 166 34 182 24 200 32 218 22 235 29Z" fill="url(#land)" stroke="#71946f" stroke-width="3" stroke-linejoin="round"/>
+<path d="M151 53 211 70 164 103 259 112 147 144 260 154 136 179 279 192 155 215 284 228 172 249 276 265" fill="none" stroke="#b6cdb3" stroke-width="1.4" stroke-dasharray="4 5" opacity=".9"/>
+<path d="M131 240 189 258 232 259 275 268" fill="none" stroke="#94b68f" stroke-width="1.3"/>
+<circle cx="257" cy="250" r="4" fill="#71946f"/><text x="232" y="242" font-family="Arial,sans-serif" font-size="10" fill="#627b62">Kolkata</text>
+<g transform="translate(282 272)" filter="url(#shadow)"><path d="M0-20c-10 0-18 8-18 18 0 13 18 31 18 31S18 11 18-2C18-12 10-20 0-20Z" fill="#287a50" stroke="#fff" stroke-width="3"/><circle cy="-2" r="5.5" fill="#fff"/><circle cy="-2" r="2.5" fill="#287a50"/></g>
+<path d="M300 271 342 252" stroke="#287a50" stroke-width="1.5"/><rect x="340" y="231" width="154" height="44" rx="8" fill="#fff" stroke="#dfe9dc"/><text x="351" y="248" font-family="Arial,sans-serif" font-size="10" font-weight="700" fill="#315c3d">SOUTH 24 PARGANAS</text><text x="351" y="264" font-family="Arial,sans-serif" font-size="9" fill="#728575">Canning area · sample pin</text>
+<text x="27" y="36" font-family="Arial,sans-serif" font-size="10" font-weight="700" letter-spacing="2" fill="#748a75">WEST BENGAL</text><text x="28" y="53" font-family="Arial,sans-serif" font-size="8" letter-spacing="1" fill="#9aa99a">ILLUSTRATIVE LOCATION</text>
+<g transform="translate(480 33)"><path d="M0 17 7 0 14 17 7 13Z" fill="#6f8e70"/><text x="4" y="28" font-family="Arial,sans-serif" font-size="7" fill="#819281">N</text></g>
+<text x="28" y="333" font-family="Arial,sans-serif" font-size="8" fill="#9aa99a">Stylized state outline · not for navigation</text>
+</svg>

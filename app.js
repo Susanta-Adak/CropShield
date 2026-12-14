@@ -128,6 +128,35 @@
   // Replace this timer with a real Bluetooth/IoT gateway feed in a deployed product.
   const sensorBase = { moisture: 68, temp: 27.4, ph: 6.4, ec: 0.8, rain: 8.2, water: 3.0 };
   const vary = (value, step, min, max, decimals = 0) => Math.min(max, Math.max(min, value + (Math.random() * 2 - 1) * step)).toFixed(decimals);
+  const updateFarmActions = () => {
+    const moisture = Number($('#sensorMoisture').textContent.replace(/[^0-9.]/g, '')) || 0;
+    const waterDepth = Number($('#sensorWater').textContent.replace(/[^0-9.]/g, '')) || 0;
+    const nextDayRain = Number($('.forecast-day .day-rain').textContent.replace(/[^0-9.]/g, '')) || 0;
+    const wetRisk = nextDayRain >= 60 || waterDepth >= 5;
+    const waterTitle = $('#actionWaterTitle');
+    const waterText = $('#actionWaterText');
+    const waterState = $('#actionWaterState');
+    if (wetRisk || moisture >= 75) {
+      waterTitle.textContent = 'Hold irrigation; prioritize drainage';
+      waterText.textContent = `FieldNode sample: ${moisture}% soil moisture and ${waterDepth.toFixed(1)} cm water depth; forecast sample: ${nextDayRain}% rain chance. Recheck standing water after rain. This threshold is illustrative and should be calibrated to crop and soil.`;
+      waterState.textContent = 'HOLD';
+    } else if (moisture <= 45 && nextDayRain < 30) {
+      waterTitle.textContent = 'Check whether a life-saving irrigation is needed';
+      waterText.textContent = `FieldNode sample moisture is ${moisture}% with ${nextDayRain}% rain chance. Inspect crop stage and root-zone soil before irrigating; the demo cannot set a water volume.`;
+      waterState.textContent = 'CHECK';
+    } else {
+      waterTitle.textContent = 'No immediate irrigation signal';
+      waterText.textContent = `FieldNode sample: ${moisture}% soil moisture; forecast sample: ${nextDayRain}% rain chance. Recheck crop stage and soil before adding water.`;
+      waterState.textContent = 'RECHECK';
+    }
+    $('#actionFertilizerTitle').textContent = nextDayRain >= 60
+      ? 'Delay top-dressing until after rain and drainage'
+      : 'Use crop stage + soil test before top-dressing';
+    $('#actionFertilizerText').textContent = nextDayRain >= 60
+      ? `The sample forecast shows ${nextDayRain}% rain chance. No dose is inferred from sensor readings; wait until water has drained, then use a crop-stage and soil-test recommendation.`
+      : 'No NPK sensor is connected in this demo. Use a soil test and local crop-stage recommendation; never infer a fertilizer dose from weather alone.';
+  };
+  updateFarmActions();
   window.setInterval(() => {
     sensorBase.moisture = Number(vary(sensorBase.moisture, 1.4, 55, 79));
     sensorBase.temp = Number(vary(sensorBase.temp, .3, 25.5, 30.5, 1));
@@ -142,6 +171,7 @@
     $('#sensorRain').innerHTML = `${sensorBase.rain.toFixed(1)}<em>mm</em>`;
     $('#sensorWater').innerHTML = `${sensorBase.water.toFixed(1)}<em>cm</em>`;
     $('#sensorUpdated').textContent = say('Updating just now', 'এইমাত্র আপডেট');
+    updateFarmActions();
   }, 5000);
 
   const cropGuides = {
@@ -154,6 +184,107 @@
     const guide = cropGuides[button.dataset.crop];
     if (guide) showGuide(guide[0], guide[1]);
   }));
+
+
+  // West Bengal pin is a standalone local SVG so the prototype does not depend on map tiles.
+
+  // Small, inspectable rule set for the concept; it is not a calibrated yield model.
+  const cropNames = { rice: 'flood-tolerant Aman rice', pulse: 'green/black gram', mustard: 'mustard', vegetables: 'seasonal vegetables' };
+  $('#recalculateCrops')?.addEventListener('click', () => {
+    const height = $('#fieldHeight').value;
+    const salinity = $('#fieldSalinity').value;
+    const season = $('#fieldSeason').value;
+    const water = $('#fieldWater').value;
+    const factors = {
+      rice: (season === 'kharif' ? 2 : -1) + (water === 'wet' ? 2 : 0) + (height === 'low' || height === 'medium' ? 1 : -1) + (salinity === 'saline' ? -2 : 0),
+      pulse: (season === 'rabi' ? 2 : -1) + (water === 'dry' ? 1 : 0) + (height !== 'low' ? 1 : -1) + (salinity === 'saline' ? -2 : 0) + (water === 'wet' ? -1 : 0),
+      mustard: (season === 'rabi' ? 2 : -2) + (height === 'upland' || height === 'medium' ? 1 : -1) + (water === 'wet' ? -2 : 0) + (salinity === 'saline' ? -2 : 0),
+      vegetables: (season === 'rabi' ? 1 : 0) + (height !== 'low' ? 1 : -1) + (water === 'wet' ? -2 : 0) + (salinity === 'saline' ? -2 : 0)
+    };
+    const cards = $$('.suggestion-card[data-candidate]').sort((a,b) => factors[b.dataset.candidate] - factors[a.dataset.candidate]);
+    cards.forEach((card, index) => {
+      const crop = card.dataset.candidate;
+      const score = factors[crop];
+      const badge = $('.fit-badge', card);
+      card.classList.toggle('recommended', index === 0 && score >= 1);
+      badge.className = `fit-badge ${score >= 2 ? 'fit-green' : score >= 0 ? 'fit-gold' : 'fit-purple'}`;
+      badge.textContent = score >= 2 ? 'MORE SIGNALS MATCH · VERIFY' : score >= 0 ? 'MIXED FIT · CHECK LOCALLY' : 'LOW MATCH IN THIS SCENARIO';
+      const positive = [];
+      const caution = [];
+      if (crop === 'rice') {
+        if (season === 'kharif') positive.push('monsoon calendar'); else caution.push('outside the Kharif rice window');
+        if (water === 'wet') positive.push('heavy-rain exposure');
+        if (height === 'low' || height === 'medium') positive.push(`${height} land`); else caution.push('upland drains quickly');
+        if (salinity === 'saline') caution.push('salinity risk');
+      } else {
+        if (season === 'rabi') positive.push('post-monsoon/winter calendar'); else caution.push('not the selected season');
+        if (height !== 'low') positive.push('better-drained land'); else caution.push('low-lying plot');
+        if (water === 'wet') caution.push('heavy-rain risk');
+        if (water === 'dry' && crop === 'pulse') positive.push('limited-water scenario');
+        if (salinity === 'saline') caution.push('salinity risk');
+      }
+      const salinityText = salinity === 'unknown' ? ' Salinity is untested.' : '';
+      $('.crop-why p', card).textContent = `${positive.length ? 'Matches: ' + positive.join(', ') + '.' : ''}${caution.length ? ' Check: ' + caution.join(', ') + '.' : ''}${salinityText} This is a screening rule, not a yield prediction.`;
+    });
+    const top = cards[0]?.dataset.candidate;
+    const contextText = `Rule match order: ${cards.map(card => cropNames[card.dataset.candidate]).join(' → ')}. Inputs: ${height} land, ${salinity === 'unknown' ? 'salinity untested' : salinity + ' soil'}, ${season} season, ${water} water outlook. This is a transparent screening demo, not a field-validated yield or profit forecast.`;
+    $('#matchExplanation small').textContent = contextText;
+    notify(`Matches recalculated · ${cropNames[top]} has the strongest demo rule match`);
+  });
+
+  const cropControl = $('#protectionCrop');
+  const pestControl = $('#protectionPest');
+  const countControl = $('#hopperCount');
+  const endemicControl = $('#endemicStatus');
+  const updateProtection = () => {
+    const crop = cropControl.value;
+    const pest = pestControl.value;
+    const count = Math.max(0, Number(countControl.value) || 0);
+    const endemic = endemicControl.value;
+    const riceBph = crop === 'rice' && pest === 'bph';
+    $('#countLabel').classList.toggle('d-none', !riceBph);
+    const result = $('#pestResult');
+    const resultTitle = $('#pestResultTitle');
+    const resultText = $('#pestResultText');
+    const chemical = $('.chemical-details');
+    chemical.open = false;
+    if (!riceBph) {
+      result.className = 'pest-result needs-review';
+      resultTitle.textContent = crop === 'rice' && pest === 'stem' ? 'Possible stem borer · confirm before action' : 'No chemical match in this demo';
+      resultText.textContent = crop !== 'rice'
+        ? 'This prototype only contains a sourced rice BPH decision path. Capture clear photos of the pest and damage, record crop stage, then confirm the pest and crop-specific package with the local KVK before selecting a pesticide.'
+        : 'Symptoms can look similar across pests and diseases. Scout the crop and ask the local KVK to confirm identification. No pesticide is suggested from a photo or weather reading alone.';
+      return;
+    }
+    const threshold = endemic === 'endemic' ? 2 : endemic === 'nonendemic' ? 5 : null;
+    const thresholdText = endemic === 'endemic' ? '2 insects/hill (endemic reference)' : endemic === 'nonendemic' ? '5–10 insects/hill (non-endemic reference)' : '2 endemic / 5–10 non-endemic insects per hill';
+    const reached = threshold !== null && count >= threshold;
+    if (reached) {
+      result.className = 'pest-result threshold-reached';
+      resultTitle.textContent = 'Local reference threshold may be reached · verify scouting';
+      resultText.textContent = `${count} hoppers/hill recorded; selected reference is ${thresholdText}. Recheck several hills and crop stage with a local adviser. The PPQS package limits chemical action to need-based cases at late vegetative/panicle initiation; no chemical is recommended at maturity/grain hardening.`;
+      chemical.open = true;
+    } else if (count >= 3) {
+      result.className = 'pest-result scout-first';
+      resultTitle.textContent = 'Scout and use IPM first · threshold not confirmed';
+      resultText.textContent = `${count} hoppers/hill recorded. PPQS guidance mentions botanical/IPM measures around 3–5/hill; chemical threshold differs by endemic status (${thresholdText}). Confirm local status with KVK; do not treat this count alone as a spray instruction.`;
+    } else {
+      result.className = 'pest-result scout-first';
+      resultTitle.textContent = 'Keep scouting · sample is below the selected reference';
+      resultText.textContent = `${count} hoppers/hill recorded against ${thresholdText}. Check the plant base and beneficial insects again in 3–5 days. Avoid prophylactic spray; preserve natural enemies and follow local IPM advice.`;
+    }
+  };
+  cropControl.addEventListener('change', () => {
+    const choices = {
+      rice: [['bph','Brown planthopper (BPH)'],['stem','Possible stem borer'],['leaf','Possible leaf folder'],['unknown','Not sure / unknown pest']],
+      mustard: [['aphid','Possible mustard aphid'],['unknown','Not sure / unknown pest']],
+      vegetables: [['aphid','Possible aphid'],['whitefly','Possible whitefly'],['unknown','Not sure / unknown pest']]
+    }[cropControl.value];
+    pestControl.replaceChildren(...choices.map(([value,label]) => new Option(label,value)));
+    updateProtection();
+  });
+  [pestControl, countControl, endemicControl].forEach(el => el.addEventListener('change', updateProtection));
+  updateProtection();
 
   $('#alertDetails').setAttribute('aria-label', 'View action recommendation');
 })();
