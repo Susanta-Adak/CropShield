@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f8f3">
+  <meta name="description" content="CropShield is a mobile-first concept for local crop weather alerts and practical field guidance for farmers in southern West Bengal.">
+  <title>CropShield — Weather-aware farming, made simpler</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg app-nav">
+    <div class="container-xl">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="#top" aria-label="CropShield home">
+        <span class="brand-mark"><i data-lucide="sprout"></i></span>
+        <span class="brand-name">crop<span>shield</span></span>
+      </a>
+      <div class="d-flex align-items-center gap-2 ms-auto">
+        <span class="demo-pill"><span class="pulse-dot"></span> DEMO MODE</span>
+        <button class="language-toggle" id="languageToggle" type="button" aria-label="Toggle language"><i data-lucide="languages"></i><span>EN</span></button>
+        <button class="profile-btn" type="button" aria-label="Farmer profile">S</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container-xl page-wrap" id="top">
+    <section class="welcome-row">
+      <div>
+        <div class="eyebrow"><span class="eyebrow-line"></span><span data-en="YOUR FIELD, ONE STEP AHEAD" data-bn="আপনার জমি, এক ধাপ এগিয়ে">YOUR FIELD, ONE STEP AHEAD</span></div>
+        <h1><span data-en="Good morning," data-bn="সুপ্রভাত,">Good morning,</span><br><span class="name-highlight" data-en="Sushanta." data-bn="সুশান্ত।">Sushanta.</span></h1>
+        <p class="welcome-copy" data-en="Not just a forecast. Clear next steps to protect your harvest." data-bn="শুধু আবহাওয়ার খবর নয়। ফসল বাঁচাতে কী করবেন, তার স্পষ্ট পরামর্শ।">Not just a forecast. Clear next steps to protect your harvest.</p>
+      </div>
+      <button class="location-select" id="locationButton" type="button"><span class="location-icon"><i data-lucide="map-pin"></i></span><span class="location-text"><small data-en="YOUR LOCATION" data-bn="আপনার অবস্থান">YOUR LOCATION</small><strong id="locationName">South 24 Parganas, WB</strong></span><i class="location-chevron" data-lucide="chevron-down"></i></button>
+    </section>
+
+    <section class="alert-banner" aria-label="Weather alert">
+      <div class="alert-icon"><i data-lucide="cloud-rain"></i></div>
+      <div class="alert-content">
+        <div class="alert-kicker"><span class="alert-live"></span><span data-en="WEATHER WATCH · NEXT 24 HOURS" data-bn="আবহাওয়া সতর্কতা · আগামী ২৪ ঘণ্টা">WEATHER WATCH · NEXT 24 HOURS</span></div>
+        <h2 data-en="Clear the field outlet before 6 PM." data-bn="সন্ধ্যা ৬টার আগে জমির জল বেরোনোর পথ পরিষ্কার করুন।">Clear the field outlet before 6 PM.</h2>
+        <p data-en="Heavy rain is likely tonight. Keep young paddy from staying submerged; recheck water level tomorrow morning." data-bn="আজ রাতে ভারী বৃষ্টির সম্ভাবনা। ছোট ধানচারা ডুবে থাকলে চলবে না; কাল সকালে জলের স্তর আবার দেখুন।">Heavy rain is likely tonight. Keep young paddy from staying submerged; recheck water level tomorrow morning.</p>
+      </div>
+      <div class="alert-rain"><strong>82<span>%</span></strong><small data-en="rain chance" data-bn="বৃষ্টির সম্ভাবনা">rain chance</small></div>
+      <button class="alert-arrow" id="alertDetails" type="button" aria-label="View alert details"><i data-lucide="arrow-up-right"></i></button>
+    </section>
+
+    <section class="sensor-panel" aria-label="Field sensor readings">
+      <div class="sensor-heading"><div class="sensor-device"><span class="device-icon"><i data-lucide="radio-tower"></i></span><span><small>FIELDNODE · SOIL SENSOR</small><strong>Field device connected <i class="connected-dot"></i></strong></span></div><div class="sensor-updated"><span class="sensor-live-dot"></span><span id="sensorUpdated">Updating just now</span><span class="sensor-demo-tag">SIMULATED LIVE</span></div></div>
+      <div class="sensor-readings">
+        <div class="sensor-reading"><span class="sensor-symbol moisture"><i data-lucide="droplets"></i></span><span><small>SOIL MOISTURE</small><strong id="sensorMoisture">68<em>%</em></strong><b class="reading-status good">In range</b></span></div>
+        <div class="sensor-reading"><span class="sensor-symbol soiltemp"><i data-lucide="thermometer"></i></span><span><small>SOIL TEMPERATURE</small><strong id="sensorTemp">27.4<em>°C</em></strong><b class="reading-status good">Suitable</b></span></div>
+        <div class="sensor-reading"><span class="sensor-symbol ph"><i data-lucide="test-tube-diagonal"></i></span><span><small>SOIL pH</small><strong id="sensorPh">6.4</strong><b class="reading-status good">Near neutral</b></span></div>
+        <div class="sensor-reading"><span class="sensor-symbol salinity"><i data-lucide="waves"></i></span><span><small>SOIL EC / SALINITY</small><strong id="sensorEc">0.8<em>dS/m</em></strong><b class="reading-status">Needs calibration</b></span></div>
+        <div class="sensor-reading"><span class="sensor-symbol rainmeter"><i data-lucide="cloud-rain"></i></span><span><small>RAIN GAUGE · 24H</small><strong id="sensorRain">8.2<em>mm</em></strong><b class="reading-status">FieldNode #CS-014</b></span></div>
+        <div class="sensor-reading"><span class="sensor-symbol waterlevel"><i data-lucide="waves"></i></span><span><small>FIELD WATER LEVEL</small><strong id="sensorWater">3.0<em>cm</em></strong><b class="reading-status">Watch after rain</b></span></div>
+      </div>
+      <div class="sensor-disclaimer"><i data-lucide="info"></i> Live sensor values are simulated for this concept. A real FieldNode would send readings from the farm.</div>
+    </section>
+
+    <section class="dashboard-grid">
+      <div class="main-column">
+        <div class="section-heading">
+          <div><div class="eyebrow small-eyebrow" data-en="YOUR FIELD SNAPSHOT" data-bn="আপনার জমির অবস্থা">YOUR FIELD SNAPSHOT</div><h2 data-en="Today at a glance" data-bn="আজকের এক নজরে">Today at a glance</h2></div>
+          <button class="text-button" id="refreshButton" type="button"><i data-lucide="rotate-cw"></i><span data-en="Refresh" data-bn="রিফ্রেশ">Refresh</span></button>
+        </div>
+
+        <div class="metrics-grid">
+          <article class="metric-card weather-card">
+            <div class="metric-top"><span class="metric-label" data-en="TODAY'S WEATHER" data-bn="আজকের আবহাওয়া">TODAY'S WEATHER</span><span class="metric-icon sun-icon"><i data-lucide="cloud-sun"></i></span></div>
+            <div class="temperature">29<span>°</span><small>C</small></div>
+            <div class="metric-note"><span data-en="Cloudy with showers" data-bn="মেঘলা, বৃষ্টির সম্ভাবনা">Cloudy with showers</span><span class="metric-divider"></span><span>Feels 32°</span></div>
+            <div class="weather-range"><span>06:00 <b>26°</b></span><span>12:00 <b>31°</b></span><span>18:00 <b>27°</b></span><span>22:00 <b>25°</b></span></div>
+          </article>
+          <article class="metric-card soil-card">
+            <div class="metric-top"><span class="metric-label" data-en="SOIL MOISTURE" data-bn="মাটির আর্দ্রতা">SOIL MOISTURE</span><span class="metric-icon water-icon"><i data-lucide="droplets"></i></span></div>
+            <div class="soil-reading">68<span>%</span></div>
+            <div class="soil-bar"><span></span></div>
+            <div class="metric-note"><span class="status-dot green"></span><span data-en="Good for your paddy" data-bn="ধানের জন্য ভালো">Good for your paddy</span></div>
+            <div class="soil-foot"><i data-lucide="info"></i><span data-en="Based on your latest field check" data-bn="আপনার সর্বশেষ জমি পরীক্ষার ভিত্তিতে">Based on your latest field check</span></div>
+          </article>
+        </div>
+
+        <section class="forecast-card">
+          <div class="forecast-head"><div><div class="eyebrow small-eyebrow" data-en="PLAN AHEAD" data-bn="আগে থেকে পরিকল্পনা করুন">PLAN AHEAD</div><h3 data-en="The next 5 days" data-bn="আগামী ৫ দিন">The next 5 days</h3></div><span class="forecast-caption"><i data-lucide="map-pin"></i><span data-en="Local forecast" data-bn="স্থানীয় পূর্বাভাস">Local forecast</span></span></div>
+          <div class="forecast-days">
+            <div class="forecast-day"><span data-en="TODAY" data-bn="আজ">TODAY</span><i class="day-icon rain" data-lucide="cloud-rain"></i><strong>29° <small>25°</small></strong><div class="day-rain"><i data-lucide="droplets"></i> 82%</div></div>
+            <div class="forecast-day"><span data-en="TUE" data-bn="মঙ্গল">TUE</span><i class="day-icon rain" data-lucide="cloud-rain"></i><strong>28° <small>24°</small></strong><div class="day-rain"><i data-lucide="droplets"></i> 70%</div></div>
+            <div class="forecast-day"><span data-en="WED" data-bn="বুধ">WED</span><i class="day-icon cloudy" data-lucide="cloud"></i><strong>30° <small>25°</small></strong><div class="day-rain low"><i data-lucide="droplets"></i> 35%</div></div>
+            <div class="forecast-day"><span data-en="THU" data-bn="বৃহঃ">THU</span><i class="day-icon sunny" data-lucide="sun"></i><strong>32° <small>26°</small></strong><div class="day-rain low"><i data-lucide="droplets"></i> 10%</div></div>
+            <div class="forecast-day"><span data-en="FRI" data-bn="শুক্র">FRI</span><i class="day-icon sunny" data-lucide="sun"></i><strong>33° <small>27°</small></strong><div class="day-rain low"><i data-lucide="droplets"></i> 5%</div></div>
+          </div>
+          <div class="forecast-foot"><i data-lucide="sparkles"></i><span data-en="Rain expected early this week — keep an eye on low-lying plots." data-bn="সপ্তাহের শুরুতে বৃষ্টি হতে পারে — নিচু জমিতে নজর রাখুন।">Rain expected early this week — keep an eye on low-lying plots.</span></div>
+        </section>
+      </div>
+
+      <aside class="side-column">
+        <section class="crop-card">
+          <div class="crop-head"><div><div class="eyebrow small-eyebrow" data-en="YOUR CROP" data-bn="আপনার ফসল">YOUR CROP</div><h3 data-en="Aman paddy" data-bn="আমন ধান">Aman paddy</h3></div><span class="crop-menu"><i data-lucide="more-horizontal"></i></span></div>
+          <div class="crop-illustration"><div class="crop-sun"></div><div class="crop-hill hill-back"></div><div class="crop-hill hill-front"></div><div class="rice-stalk stalk-one"><i></i><i></i><i></i></div><div class="rice-stalk stalk-two"><i></i><i></i><i></i></div><div class="rice-stalk stalk-three"><i></i><i></i><i></i></div><div class="crop-ground"></div><span class="crop-stage"><i data-lucide="sprout"></i> <span data-en="GROWING · WEEK 6" data-bn="বৃদ্ধির পর্যায় · ৬ষ্ঠ সপ্তাহ">GROWING · WEEK 6</span></span></div>
+          <div class="crop-detail"><span data-en="Next milestone" data-bn="পরবর্তী ধাপ">Next milestone</span><strong data-en="Tillering stage" data-bn="কুশি গজানোর পর্যায়">Tillering stage</strong></div>
+          <div class="crop-progress"><span></span></div><div class="crop-progress-label"><span data-en="Season progress" data-bn="মরসুমের অগ্রগতি">Season progress</span><b>38%</b></div>
+          <button class="crop-action" id="cropAdvice" type="button"><span data-en="See crop guidance" data-bn="ফসলের পরামর্শ দেখুন">See crop guidance</span><i data-lucide="arrow-right"></i></button>
+        </section>
+        <section class="quick-action-card">
+          <div class="quick-icon"><i data-lucide="camera"></i></div><div class="quick-copy"><h3 data-en="How is your field?" data-bn="আপনার জমির অবস্থা কেমন?">How is your field?</h3><p data-en="Share a photo or voice note for a quick check-in." data-bn="দ্রুত পরীক্ষা করতে ছবি বা ভয়েস নোট দিন।">Share a photo or voice note for a quick check-in.</p></div>
+          <button class="quick-arrow" id="openReport" type="button" aria-label="Report field condition"><i data-lucide="arrow-up-right"></i></button>
+        </section>
+        <div class="offline-note"><span class="offline-icon"><i data-lucide="wifi"></i></span><span><strong data-en="Works when you need it" data-bn="প্রয়োজনের সময় কাজ করে">Works when you need it</strong><small data-en="Your saved advice is available offline." data-bn="সংরক্ষিত পরামর্শ অফলাইনেও পাওয়া যাবে।">Your saved advice is available offline.</small></span><i class="check-icon" data-lucide="check"></i></div>
+      </aside>
+    </section>
+
+    <section class="recommendations-section" id="cropSuggestions">
+      <div class="section-heading recommendations-heading"><div><div class="eyebrow small-eyebrow">CROP PLANNER · SOUTHERN WEST BENGAL</div><h2>What could you plant next?</h2><p>Suggestions change with field height, salinity, water access and the forecast.</p></div><span class="scenario-chip"><i data-lucide="sparkles"></i> Demo scenario</span></div>
+      <div class="recommendation-banner"><span class="rec-banner-icon"><i data-lucide="brain-circuit"></i></span><div><strong>Recommendation from your field conditions</strong><p>Rain risk is high and your soil has good moisture. Prioritize drainage today; hold irrigation and fertilizer until the field is checked after rain.</p></div><span class="rec-confidence">FIELD + WEATHER<br><b>COMBINED</b></span></div>
+      <div class="crop-suggestion-grid">
+        <article class="suggestion-card recommended"><div class="suggestion-top"><span class="crop-emoji">🌾</span><span class="fit-badge fit-green">BEST FIT · LOW RISK</span></div><h3>Flood-tolerant Aman paddy</h3><p class="crop-bengali">Swarna Sub-1 · CR Dhan 801 · Ranjit Sub-1</p><div class="crop-conditions"><span><i data-lucide="waves"></i> Temporary waterlogging</span><span><i data-lucide="calendar-days"></i> Kharif / monsoon</span></div><div class="crop-why"><b>Why it may fit</b><p>Options listed in ICAR advisories for temporary water stagnation; suitability depends on field and flood conditions.</p></div><button class="suggestion-link" data-crop="flood-rice">See fit details <i data-lucide="arrow-right"></i></button></article>
+        <article class="suggestion-card"><div class="suggestion-top"><span class="crop-emoji">🫘</span><span class="fit-badge fit-blue">LOW WATER · RABI</span></div><h3>Green gram / black gram</h3><p class="crop-bengali">Short-duration pulse option after rice</p><div class="crop-conditions"><span><i data-lucide="sun"></i> Rice-fallow plots</span><span><i data-lucide="calendar-days"></i> Post-monsoon</span></div><div class="crop-why"><b>Why consider it</b><p>Can diversify a rice-based rotation; needs a suitable sowing window and a field that drains well.</p></div><button class="suggestion-link" data-crop="pulse">See fit details <i data-lucide="arrow-right"></i></button></article>
+        <article class="suggestion-card"><div class="suggestion-top"><span class="crop-emoji">🌻</span><span class="fit-badge fit-gold">DRAINED LAND · RABI</span></div><h3>Mustard</h3><p class="crop-bengali">Oilseed for suitable post-rice fields</p><div class="crop-conditions"><span><i data-lucide="sun"></i> Well-drained soil</span><span><i data-lucide="calendar-days"></i> Winter season</span></div><div class="crop-why"><b>Why consider it</b><p>A possible rotation crop after rice where residual moisture, drainage and sowing time are suitable.</p></div><button class="suggestion-link" data-crop="mustard">See fit details <i data-lucide="arrow-right"></i></button></article>
+        <article class="suggestion-card"><div class="suggestion-top"><span class="crop-emoji">🥬</span><span class="fit-badge fit-purple">RAISED BEDS · RABI</span></div><h3>Seasonal vegetables</h3><p class="crop-bengali">Choose locally adapted varieties</p><div class="crop-conditions"><span><i data-lucide="layers"></i> Raised beds / pond bunds</span><span><i data-lucide="calendar-days"></i> Cool dry months</span></div><div class="crop-why"><b>Why consider it</b><p>Raised beds can help manage excess water; match the crop to salinity, market access and available water.</p></div><button class="suggestion-link" data-crop="vegetables">See fit details <i data-lucide="arrow-right"></i></button></article>
+      </div>
+      <div class="planner-note"><i data-lucide="shield-check"></i><span>Crop matches are screening suggestions, not a guarantee. Verify variety, sowing dates and input rates with the local KVK or agriculture office before acting—especially in coastal saline fields.</span><a href="https://www.icar.org.in/sites/default/files/Circulars/ICAR-En-Kharif-Agro-Advisories-for-Farmers-2025.pdf#page=296" target="_blank" rel="noopener">Rice advisory <i data-lucide="external-link"></i></a><a href="https://www.icar-crida.res.in/Crop_Contingency_Plan.html" target="_blank" rel="noopener">District plans <i data-lucide="external-link"></i></a></div>
+    </section>
+
+    <section class="bottom-row">
+      <div class="section-heading tasks-heading"><div><div class="eyebrow small-eyebrow" data-en="SMALL STEPS, BIG DIFFERENCE" data-bn="ছোট পদক্ষেপ, বড় পরিবর্তন">SMALL STEPS, BIG DIFFERENCE</div><h2 data-en="Today’s field checklist" data-bn="আজকের জমির তালিকা">Today’s field checklist</h2></div><span class="task-count" id="taskCount">0 of 3 done</span></div>
+      <div class="tasks-list">
+        <label class="task-item"><input type="checkbox" class="task-check"><span class="custom-check"><i data-lucide="check"></i></span><span class="task-text"><strong data-en="Clear the drainage channel" data-bn="জল বেরোনোর নালা পরিষ্কার করুন">Clear the drainage channel</strong><small data-en="Before tonight’s expected rain" data-bn="আজ রাতের সম্ভাব্য বৃষ্টির আগে">Before tonight’s expected rain</small></span><span class="task-tag urgent" data-en="BEFORE RAIN" data-bn="বৃষ্টির আগে">BEFORE RAIN</span></label>
+        <label class="task-item"><input type="checkbox" class="task-check"><span class="custom-check"><i data-lucide="check"></i></span><span class="task-text"><strong data-en="Check water level near seedlings" data-bn="চারার পাশে জলের স্তর দেখুন">Check water level near seedlings</strong><small data-en="Keep young plants from staying submerged" data-bn="ছোট গাছ যেন ডুবে না থাকে">Keep young plants from staying submerged</small></span><span class="task-tag" data-en="FIELD CHECK" data-bn="জমি পরীক্ষা">FIELD CHECK</span></label>
+        <label class="task-item"><input type="checkbox" class="task-check"><span class="custom-check"><i data-lucide="check"></i></span><span class="task-text"><strong data-en="Save this week’s forecast" data-bn="এই সপ্তাহের পূর্বাভাস সংরক্ষণ করুন">Save this week’s forecast</strong><small data-en="Keep it available if your signal drops" data-bn="নেটওয়ার্ক না থাকলেও দেখুন">Keep it available if your signal drops</small></span><span class="task-tag" data-en="2 MIN" data-bn="২ মিনিট">2 MIN</span></label>
+      </div>
+    </section>
+    <footer class="app-footer"><a class="footer-brand" href="#top"><i data-lucide="sprout"></i> CropShield</a><span data-en="A concept for more resilient farming · Southern West Bengal" data-bn="জলবায়ু সহনশীল চাষের ভাবনা · দক্ষিণ পশ্চিমবঙ্গ">A concept for more resilient farming · Southern West Bengal</span><span class="prototype-note">Prototype · Sample data</span></footer>
+  </main>
+
+  <div class="toast-container position-fixed bottom-0 end-0 p-3"><div id="appToast" class="toast custom-toast" role="status" aria-live="polite"><div class="toast-body"><span class="toast-check"><i data-lucide="check"></i></span><span id="toastMessage">Updated</span><button type="button" class="btn-close ms-auto" data-bs-dismiss="toast" aria-label="Close"></button></div></div></div>
+
+  <div class="modal fade" id="reportModal" tabindex="-1" aria-labelledby="reportTitle" aria-hidden="true"><div class="modal-dialog modal-dialog-centered"><div class="modal-content report-modal"><div class="modal-header"><div><div class="eyebrow small-eyebrow">FIELD CHECK-IN</div><h2 class="modal-title" id="reportTitle">Tell us what you see</h2></div><button type="button" class="modal-close" data-bs-dismiss="modal" aria-label="Close"><i data-lucide="x"></i></button></div><div class="modal-body"><p class="modal-intro">A photo or a few words can help make your local field picture clearer.</p><label class="upload-zone" for="fieldPhoto"><span class="upload-icon"><i data-lucide="image-plus"></i></span><strong id="uploadLabel">Add a field photo</strong><small>Use your camera or choose an image</small><input type="file" id="fieldPhoto" accept="image/*" capture="environment"></label><div id="photoPreview" class="photo-preview d-none"></div><label class="form-label" for="fieldNote">What’s happening in the field?</label><textarea class="form-control field-note" id="fieldNote" rows="3" placeholder="For example: water is collecting near the east bund…"></textarea><button class="voice-button" id="voiceButton" type="button"><i data-lucide="mic"></i><span>Speak your note</span><small>Voice input demo</small></button><div class="privacy-note"><i data-lucide="lock-keyhole"></i> Your report stays on this device in this demo.</div></div><div class="modal-footer"><button class="submit-report" id="submitReport" type="button">Save field report <i data-lucide="arrow-right"></i></button></div></div></div></div>
+
+  <div class="modal fade" id="infoModal" tabindex="-1" aria-labelledby="infoTitle" aria-hidden="true"><div class="modal-dialog modal-dialog-centered"><div class="modal-content report-modal"><div class="modal-header"><div><div class="eyebrow small-eyebrow">CROPSHIELD GUIDE</div><h2 class="modal-title" id="infoTitle">A simple next step</h2></div><button type="button" class="modal-close" data-bs-dismiss="modal" aria-label="Close"><i data-lucide="x"></i></button></div><div class="modal-body"><div class="guide-icon"><i data-lucide="waves"></i></div><p class="guide-text" id="infoText">Check field drains and keep an eye on low-lying areas before heavy rain.</p><div class="guide-source"><i data-lucide="info"></i> Demo guidance. Confirm crop-specific actions with your local agriculture officer.</div></div><div class="modal-footer"><button class="submit-report" data-bs-dismiss="modal" type="button">Got it <i data-lucide="check"></i></button></div></div></div></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
